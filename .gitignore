@@ -1,6 +1,45 @@
-node_modules/
-.env
-.vscode/
-.DS_Store
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Node
+node_modules/
+.next/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ML artifacts
+*.joblib
+*.pkl
+
+# Logs
+*.log
+
+# Local test artifacts
+frontend/test_traffic.pcap
+frontend/tsc-trace.txt
+
+# Temporary test files
+backend/minio-test.txt
