@@ -1,7 +1,7 @@
 # SentinelAI-SOC
 ### AI-Powered Log Anomaly Detection & Security Operations Dashboard
 
-SentinelAI-SOC is a final-year academic and personal project that combines system-log processing, Behavioral Feature Fusion (BFF), and Isolation Forest anomaly detection with a web-based Security Operations Center (SOC) dashboard.
+SentinelAI-SOC is a final-year academic and personal project that combines system-log processing, Behavioral Feature Fusion (BFF), and Isolation Forest anomaly detection with a web-based Security Operations dashboard.
 
 The project aims to help security analysts examine system-log activity, identify potentially anomalous behavior, and investigate security events through a centralized interface.
 
@@ -23,7 +23,7 @@ The detection approach uses behavioral features extracted from log entries and a
 - **PCAP File Management:** Upload and manage PCAP/PCAPNG files in object storage.
 - **SOC Dashboard:** Visualize log activity, anomalies, alerts, incidents, and security-related information.
 
-> **Implementation note:** PCAP upload and storage are implemented; automated packet parsing and network anomaly detection are not currently claimed as completed features. The dashboard also includes research-oriented visualizations that should not be interpreted as independently verified live model benchmarks.
+> **Implementation note:** PCAP upload and storage are implemented; automated packet parsing and network anomaly detection are not currently claimed as completed features. The dashboard also includes visual areas that may remain under active integration.
 
 ## Technology Stack
 
@@ -86,7 +86,7 @@ SentinelAI-SOC/
 ├── backend/
 │   ├── app/
 │   │   ├── api/              # FastAPI route handlers
-│   │   ├── auth/             # Authentication and authorization
+│   │   ├── auth/               # Authentication and authorization
 │   │   ├── database/         # Database connection and sessions
 │   │   ├── ml/               # BFF and Isolation Forest modules
 │   │   ├── models/           # SQLAlchemy database models
@@ -174,17 +174,24 @@ Keep actual `.env` files private. Do not commit them to GitHub.
 
 ### 3. Configure PostgreSQL
 
-Create a PostgreSQL database and user matching the credentials in `backend/.env`.
+Create a PostgreSQL user and database for SentinelAI-SOC.
 
-The example configuration uses:
+Connect to PostgreSQL using psql or pgAdmin and execute:
 
-```env
-DATABASE_URL=postgresql://sentinelai:sentinelai@localhost:5432/sentinelai
+```sql
+CREATE USER sentinelai WITH PASSWORD 'your_password';
+CREATE DATABASE sentinelai OWNER sentinelai;
 ```
 
-If you use different database credentials, update this connection URL accordingly.
+Update `DATABASE_URL` in `backend/.env` with the same username, password, host, and database name.
 
-Ensure PostgreSQL is running before continuing.
+Example:
+
+```env
+DATABASE_URL=postgresql://sentinelai:your_password@localhost:5432/sentinelai
+```
+
+Make sure PostgreSQL is running before applying the database migrations.
 
 ### 4. Start MinIO
 
@@ -297,7 +304,7 @@ The current detection vector uses:
 
 The Isolation Forest implementation uses Scikit-learn.
 
-**Important:** The current application fits preprocessing and the Isolation Forest model on the uploaded log batch during processing. It should be understood as an initial batch-based detection implementation, not a persistent production-trained model.
+**Important:** The current application fits preprocessing and the Isolation Forest model on the uploaded log batch during processing. It should be understood as an initial batch-based detection implementation, not a persistent, pre-trained SOC model.
 
 ## API Overview
 
