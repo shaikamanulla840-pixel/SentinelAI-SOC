@@ -1,18 +1,17 @@
-from logging.config import fileConfig
-
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from app.config import settings
 from app.database.base import Base
-from app.models.user import User
-from app.models.log import Log
-from app.models.log_entry import LogEntry
+from app.models.alert import Alert
 from app.models.anomaly_feature import AnomalyFeature
 from app.models.anomaly_result import AnomalyResult
-from app.models.alert import Alert
 from app.models.incident import Incident
+from app.models.log import Log
+from app.models.log_entry import LogEntry
 from app.models.pcap import PCAP
+from app.models.threat_indicator import ThreatIndicator
+from app.models.user import User
 
 config = context.config
 
