@@ -6,9 +6,6 @@ import {
   AlertCircle,
   Zap,
   BookOpen,
-  BarChart3,
-  Sparkles,
-  Settings,
   ChevronDown,
 } from 'lucide-react'
 import Link from 'next/link'
@@ -22,9 +19,6 @@ const menuItems = [
   { icon: AlertCircle, label: 'Alerts', href: '/alerts' },
   { icon: Zap, label: 'Incidents', href: '/incidents' },
   { icon: BookOpen, label: 'Threat Intelligence', href: '/threat-intelligence' },
-  { icon: BarChart3, label: 'Reports', href: '/reports' },
-  { icon: Sparkles, label: 'AI Copilot', href: '/ai-copilot' },
-  { icon: Settings, label: 'Settings', href: '/settings' },
 ]
 
 export default function Sidebar() {
