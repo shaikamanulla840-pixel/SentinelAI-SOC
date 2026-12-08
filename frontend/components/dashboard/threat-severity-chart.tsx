@@ -37,7 +37,7 @@ const CustomTooltip = ({ active, payload }: any) => {
         </p>
 
         <p className="text-[#0ea5e9] text-sm">
-          {payload[0].value} threats
+          {payload[0].value} log entries
         </p>
       </div>
     )
@@ -59,9 +59,7 @@ export default function ThreatSeverityChart() {
   useEffect(() => {
     const fetchSeverity = async () => {
       try {
-        const token = localStorage.getItem(
-          'sentinelai_access_token'
-        )
+        const token = localStorage.getItem('sentinelai_access_token')
 
         if (!token) {
           console.error('No authentication token found.')
@@ -81,13 +79,10 @@ export default function ThreatSeverityChart() {
         )
 
         if (!response.ok) {
-          throw new Error(
-            `Severity API returned ${response.status}`
-          )
+          throw new Error(`Severity API returned ${response.status}`)
         }
 
-        const result: BackendSeverity[] =
-          await response.json()
+        const result: BackendSeverity[] = await response.json()
 
         const severityCounts: Record<string, number> = {
           Critical: 0,
@@ -97,10 +92,11 @@ export default function ThreatSeverityChart() {
         }
 
         result.forEach((item) => {
-          const severity =
-            item.severity.toUpperCase()
+          const severity = item.severity?.toUpperCase()
 
-          if (severity === 'ERROR') {
+          if (severity === 'CRITICAL') {
+            severityCounts.Critical += item.count
+          } else if (severity === 'ERROR') {
             severityCounts.Critical += item.count
           } else if (severity === 'WARNING') {
             severityCounts.High += item.count
@@ -112,28 +108,13 @@ export default function ThreatSeverityChart() {
         })
 
         setData([
-          {
-            name: 'Critical',
-            value: severityCounts.Critical,
-          },
-          {
-            name: 'High',
-            value: severityCounts.High,
-          },
-          {
-            name: 'Medium',
-            value: severityCounts.Medium,
-          },
-          {
-            name: 'Low',
-            value: severityCounts.Low,
-          },
+          { name: 'Critical', value: severityCounts.Critical },
+          { name: 'High', value: severityCounts.High },
+          { name: 'Medium', value: severityCounts.Medium },
+          { name: 'Low', value: severityCounts.Low },
         ])
       } catch (error) {
-        console.error(
-          'Failed to load severity distribution:',
-          error
-        )
+        console.error('Failed to load severity distribution:', error)
       } finally {
         setLoading(false)
       }
@@ -142,23 +123,17 @@ export default function ThreatSeverityChart() {
     fetchSeverity()
   }, [])
 
-  const total = data.reduce(
-    (sum, item) => sum + item.value,
-    0
-  )
+  const total = data.reduce((sum, item) => sum + item.value, 0)
 
   return (
     <div className="bg-[#1a1f3a] border border-[#2d3d5a] rounded-lg p-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-
       <h3 className="text-lg font-semibold text-white mb-6">
-        Threat Severity Distribution
+        Log Severity Distribution
       </h3>
 
       <div className="flex flex-col items-center">
-
         <ResponsiveContainer width="100%" height={250}>
           <PieChart>
-
             <Pie
               data={data}
               cx="50%"
@@ -179,29 +154,22 @@ export default function ThreatSeverityChart() {
               ))}
             </Pie>
 
-            <Tooltip
-              content={<CustomTooltip />}
-            />
-
+            <Tooltip content={<CustomTooltip />} />
           </PieChart>
         </ResponsiveContainer>
 
         <div className="mt-6 w-full">
-
           <p className="text-[#94a3b8] text-sm font-medium mb-4">
             {loading
-              ? 'Loading threat severity...'
-              : `Total Threats: ${total.toLocaleString()}`}
+              ? 'Loading log severity...'
+              : `Total Log Entries: ${total.toLocaleString()}`}
           </p>
 
           <div className="grid grid-cols-2 gap-4">
-
             {data.map((item) => {
               const percentage =
                 total > 0
-                  ? Math.round(
-                      (item.value / total) * 100
-                    )
+                  ? Math.round((item.value / total) * 100)
                   : 0
 
               return (
@@ -209,13 +177,9 @@ export default function ThreatSeverityChart() {
                   key={item.name}
                   className="flex items-center gap-2"
                 >
-
                   <div
                     className="w-3 h-3 rounded-full"
-                    style={{
-                      backgroundColor:
-                        COLORS[item.name],
-                    }}
+                    style={{ backgroundColor: COLORS[item.name] }}
                   />
 
                   <div>
@@ -227,14 +191,11 @@ export default function ThreatSeverityChart() {
                       {item.value} ({percentage}%)
                     </p>
                   </div>
-
                 </div>
               )
             })}
-
           </div>
         </div>
-
       </div>
     </div>
   )
